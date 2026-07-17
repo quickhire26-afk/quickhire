@@ -16,155 +16,144 @@ export type Database = {
     Tables: {
       applications: {
         Row: {
-          cover_note: string | null
           created_at: string | null
           id: string
           job_id: string
-          seeker_id: string
+          job_source: string
+          resume_url: string
           status: string | null
-          updated_at: string | null
+          user_id: string
         }
         Insert: {
-          cover_note?: string | null
           created_at?: string | null
           id?: string
           job_id: string
-          seeker_id: string
+          job_source: string
+          resume_url: string
           status?: string | null
-          updated_at?: string | null
+          user_id: string
         }
         Update: {
-          cover_note?: string | null
           created_at?: string | null
           id?: string
           job_id?: string
-          seeker_id?: string
+          job_source?: string
+          resume_url?: string
           status?: string | null
-          updated_at?: string | null
+          user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "applications_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "jobs"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "applications_seeker_id_fkey"
-            columns: ["seeker_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
+      }
+      chat_rules: {
+        Row: {
+          created_at: string | null
+          id: string
+          initial_message: string
+          pathname: string
+          suggested_actions: Json | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          initial_message: string
+          pathname: string
+          suggested_actions?: Json | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          initial_message?: string
+          pathname?: string
+          suggested_actions?: Json | null
+        }
+        Relationships: []
+      }
+      job_reports: {
+        Row: {
+          created_at: string | null
+          details: string | null
+          id: string
+          job_id: string | null
+          reason: string | null
+          reporter_id: string | null
+          status: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          details?: string | null
+          id?: string
+          job_id?: string | null
+          reason?: string | null
+          reporter_id?: string | null
+          status?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          details?: string | null
+          id?: string
+          job_id?: string | null
+          reason?: string | null
+          reporter_id?: string | null
+          status?: string | null
+        }
+        Relationships: []
       }
       jobs: {
         Row: {
-          company: string
+          boost_end_date: string | null
+          company: string | null
           created_at: string | null
-          currency: string | null
           description: string | null
-          employer_id: string
+          employer_id: string | null
           id: string
+          is_sponsored: boolean | null
+          job_type: string | null
           location: string | null
           priority_level: number | null
-          salary_max: number | null
-          salary_min: number | null
-          skills: string[] | null
+          salary: string | null
           source: string | null
           status: string | null
           title: string
-          type: string | null
           updated_at: string | null
+          url: string | null
         }
         Insert: {
-          company: string
+          boost_end_date?: string | null
+          company?: string | null
           created_at?: string | null
-          currency?: string | null
           description?: string | null
-          employer_id: string
+          employer_id?: string | null
           id?: string
+          is_sponsored?: boolean | null
+          job_type?: string | null
           location?: string | null
           priority_level?: number | null
-          salary_max?: number | null
-          salary_min?: number | null
-          skills?: string[] | null
+          salary?: string | null
           source?: string | null
           status?: string | null
           title: string
-          type?: string | null
           updated_at?: string | null
+          url?: string | null
         }
         Update: {
-          company?: string
+          boost_end_date?: string | null
+          company?: string | null
           created_at?: string | null
-          currency?: string | null
           description?: string | null
-          employer_id?: string
+          employer_id?: string | null
           id?: string
+          is_sponsored?: boolean | null
+          job_type?: string | null
           location?: string | null
           priority_level?: number | null
-          salary_max?: number | null
-          salary_min?: number | null
-          skills?: string[] | null
+          salary?: string | null
           source?: string | null
           status?: string | null
           title?: string
-          type?: string | null
           updated_at?: string | null
+          url?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "jobs_employer_id_fkey"
-            columns: ["employer_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      match_logs: {
-        Row: {
-          created_at: string | null
-          factors: Json | null
-          id: string
-          job_id: string
-          score: number | null
-          seeker_id: string
-        }
-        Insert: {
-          created_at?: string | null
-          factors?: Json | null
-          id?: string
-          job_id: string
-          score?: number | null
-          seeker_id: string
-        }
-        Update: {
-          created_at?: string | null
-          factors?: Json | null
-          id?: string
-          job_id?: string
-          score?: number | null
-          seeker_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "match_logs_job_id_fkey"
-            columns: ["job_id"]
-            isOneToOne: false
-            referencedRelation: "jobs"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "match_logs_seeker_id_fkey"
-            columns: ["seeker_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
       }
       messages: {
         Row: {
@@ -205,85 +194,293 @@ export type Database = {
           },
         ]
       }
+      profile_education: {
+        Row: {
+          city_state: string | null
+          created_at: string | null
+          education_type: string | null
+          end_date: string | null
+          field_of_study: string | null
+          id: string
+          institution_name: string | null
+          is_current: boolean | null
+          start_date: string | null
+          user_id: string | null
+        }
+        Insert: {
+          city_state?: string | null
+          created_at?: string | null
+          education_type?: string | null
+          end_date?: string | null
+          field_of_study?: string | null
+          id?: string
+          institution_name?: string | null
+          is_current?: boolean | null
+          start_date?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          city_state?: string | null
+          created_at?: string | null
+          education_type?: string | null
+          end_date?: string | null
+          field_of_study?: string | null
+          id?: string
+          institution_name?: string | null
+          is_current?: boolean | null
+          start_date?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
+          city_state: string | null
+          country: string | null
           created_at: string | null
+          current_onboarding_step: number | null
+          email: string | null
+          first_name: string | null
           full_name: string | null
-          headline: string | null
           id: string
+          is_admin: boolean | null
+          is_public: boolean | null
+          is_verified: boolean | null
+          last_name: string | null
           location: string | null
+          onboarding_completed: boolean | null
+          phone: string | null
+          phone_number: string | null
+          postal_code: string | null
           resume_url: string | null
-          role: string
+          role: string | null
+          show_phone_on_profile: boolean | null
           skills: string[] | null
+          street_address: string | null
+          telegram_premium: boolean | null
+          telegram_username: string | null
           updated_at: string | null
         }
         Insert: {
           avatar_url?: string | null
+          city_state?: string | null
+          country?: string | null
           created_at?: string | null
+          current_onboarding_step?: number | null
+          email?: string | null
+          first_name?: string | null
           full_name?: string | null
-          headline?: string | null
           id: string
+          is_admin?: boolean | null
+          is_public?: boolean | null
+          is_verified?: boolean | null
+          last_name?: string | null
           location?: string | null
+          onboarding_completed?: boolean | null
+          phone?: string | null
+          phone_number?: string | null
+          postal_code?: string | null
           resume_url?: string | null
-          role: string
+          role?: string | null
+          show_phone_on_profile?: boolean | null
           skills?: string[] | null
+          street_address?: string | null
+          telegram_premium?: boolean | null
+          telegram_username?: string | null
           updated_at?: string | null
         }
         Update: {
           avatar_url?: string | null
+          city_state?: string | null
+          country?: string | null
           created_at?: string | null
+          current_onboarding_step?: number | null
+          email?: string | null
+          first_name?: string | null
           full_name?: string | null
-          headline?: string | null
           id?: string
+          is_admin?: boolean | null
+          is_public?: boolean | null
+          is_verified?: boolean | null
+          last_name?: string | null
           location?: string | null
+          onboarding_completed?: boolean | null
+          phone?: string | null
+          phone_number?: string | null
+          postal_code?: string | null
           resume_url?: string | null
-          role?: string
+          role?: string | null
+          show_phone_on_profile?: boolean | null
           skills?: string[] | null
+          street_address?: string | null
+          telegram_premium?: boolean | null
+          telegram_username?: string | null
           updated_at?: string | null
         }
         Relationships: []
       }
-      subscriptions: {
+      saved_jobs: {
         Row: {
           created_at: string | null
-          ends_at: string | null
           id: string
-          paystack_reference: string | null
-          starts_at: string | null
-          status: string | null
-          tier: string | null
-          user_id: string
+          job_id: string | null
+          user_id: string | null
         }
         Insert: {
           created_at?: string | null
-          ends_at?: string | null
           id?: string
-          paystack_reference?: string | null
-          starts_at?: string | null
-          status?: string | null
-          tier?: string | null
-          user_id: string
+          job_id?: string | null
+          user_id?: string | null
         }
         Update: {
           created_at?: string | null
-          ends_at?: string | null
           id?: string
-          paystack_reference?: string | null
-          starts_at?: string | null
-          status?: string | null
-          tier?: string | null
-          user_id?: string
+          job_id?: string | null
+          user_id?: string | null
         }
-        Relationships: [
-          {
-            foreignKeyName: "subscriptions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
+      }
+      search_relevance_feedback: {
+        Row: {
+          additional_details: string | null
+          created_at: string | null
+          id: string
+          rating_emoji: string | null
+          reasons: string[] | null
+          search_query_context: string | null
+          user_id: string | null
+        }
+        Insert: {
+          additional_details?: string | null
+          created_at?: string | null
+          id?: string
+          rating_emoji?: string | null
+          reasons?: string[] | null
+          search_query_context?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          additional_details?: string | null
+          created_at?: string | null
+          id?: string
+          rating_emoji?: string | null
+          reasons?: string[] | null
+          search_query_context?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      support_tickets: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          id: string
+          message: string | null
+          status: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          message?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          message?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          created_at: string | null
+          currency: string | null
+          id: string
+          paystack_response: Json | null
+          reference: string | null
+          status: string | null
+          target_id: string | null
+          target_type: string | null
+          user_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          currency?: string | null
+          id?: string
+          paystack_response?: Json | null
+          reference?: string | null
+          status?: string | null
+          target_id?: string | null
+          target_type?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          currency?: string | null
+          id?: string
+          paystack_response?: Json | null
+          reference?: string | null
+          status?: string | null
+          target_id?: string | null
+          target_type?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      trending_searches: {
+        Row: {
+          category: string
+          created_at: string | null
+          id: string
+          label: string
+          link: string
+          sort_order: number | null
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          id?: string
+          label: string
+          link: string
+          sort_order?: number | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          id?: string
+          label?: string
+          link?: string
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
+      user_certifications: {
+        Row: {
+          id: string
+          name: string
+          user_id: string | null
+        }
+        Insert: {
+          id?: string
+          name: string
+          user_id?: string | null
+        }
+        Update: {
+          id?: string
+          name?: string
+          user_id?: string | null
+        }
+        Relationships: []
       }
     }
     Views: {
