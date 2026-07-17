@@ -11,29 +11,29 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "Company reviews", href: "/reviews" },
     { name: "Find salaries", href: "/salaries" },
-    { name: "Employers", href: "/employers" },
-    { name: "Create your resume", href: "/resume" },
-    { name: "Change country", href: "#" },
+    { name: "Employers", href: "/get-started?role=employer" },
     { name: "Help", href: "/help" },
   ];
 
   return (
-    <header className="w-full py-4 px-6 flex items-center justify-between bg-[#FFF8F0] border-b border-gray-200">
-      <Link href="/" className="text-2xl font-bold text-emerald-600">QuickHire</Link>
+    <header className="w-full py-4 px-6 flex items-center justify-between bg-[#FFF8F0] border-b border-gray-200 font-sans">
+      <Link href="/" className="text-2xl font-display font-bold text-emerald-600">QuickHire</Link>
 
       <div className="flex items-center gap-4">
         <Link
           href="/get-started"
-          className="hidden md:inline-flex px-6 py-2 bg-[#86EFAC] hover:bg-[#6EE7B7] text-gray-800 rounded-full font-medium transition-colors"
+          className="btn-wobble hidden md:inline-flex px-6 py-2 bg-[#86EFAC] hover:bg-[#6EE7B7] text-gray-800 rounded-full font-medium transition-colors"
         >
           Sign In
         </Link>
-        <button onClick={() => setIsOpen(true)} className="p-2 hover:bg-emerald-50 rounded-lg">
+        <button 
+          onClick={() => setIsOpen(true)} 
+          className="btn-wobble p-2 hover:bg-emerald-50 rounded-lg transition-colors"
+        >
           <Menu className="w-6 h-6 text-gray-700" />
         </button>
       </div>
 
-      {/* Drawer Overlay with cream tint */}
       {isOpen && (
         <>
           <div
@@ -41,9 +41,9 @@ export default function Header() {
             onClick={() => setIsOpen(false)}
           />
           <div className="fixed top-0 right-0 h-full w-72 bg-white shadow-2xl z-50 p-6 flex flex-col">
-            <div className="flex justify-between items-center mb-8">
-              <span className="font-bold text-xl">Menu</span>
-              <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-gray-100 rounded-full">
+            <div className="flex justify-between items-center mb-8 border-b pb-4">
+              <span className="font-display font-bold text-xl">Menu</span>
+              <button onClick={() => setIsOpen(false)} className="btn-wobble p-2 hover:bg-gray-100 rounded-full">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -52,7 +52,7 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-lg text-gray-800 hover:text-emerald-600 border-b pb-2"
+                  className="btn-wobble text-lg text-gray-800 hover:text-emerald-600 border-b border-gray-50 pb-2 transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.name}
@@ -60,7 +60,7 @@ export default function Header() {
               ))}
               <Link
                 href="/get-started"
-                className="mt-4 bg-[#86EFAC] hover:bg-[#6EE7B7] text-gray-800 py-3 rounded-xl text-center font-medium transition-colors"
+                className="btn-wobble mt-4 bg-[#86EFAC] hover:bg-[#6EE7B7] text-gray-800 py-3 rounded-xl text-center font-bold transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 Sign In
